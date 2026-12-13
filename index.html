@@ -503,6 +503,9 @@
   /* ===== v14: no computador as categorias cabem na tela (sem rolagem para o lado) ===== */
   @media (min-width: 760px) { .categorias { grid-auto-columns: minmax(0, 1fr); max-width: 980px; overflow: hidden; } }
   html, body { overflow-x: clip; }
+  /* ===== v15: três lançamentos lado a lado no computador; no celular o terceiro fica centralizado ===== */
+  @media (min-width: 760px) { .vitrine.destaque { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; } }
+  @media (max-width: 759px) { .vitrine.destaque > .card:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 6px); justify-self: center; } }
 </style>
 </head>
 <body>
@@ -682,6 +685,10 @@ const PRODUTOS = [
     cores: [
       { nome: "Bordô", slug: "bordo", amostra: "#7A1E2C", tamanhos: ["P", "G"], fotos: ["fotos/raabe-bordo-1.jpg", "fotos/raabe-bordo-2.jpg", "fotos/raabe-bordo-3.jpg", "fotos/raabe-bordo-4.jpg"] }
     ], fotos: [], tamanhos: [] },
+  { nome: "Vestido Eloá", slug: "eloa", tipo: "vestido", preco: "R$ 159,90", selo: "Lançamento",
+    descricao: "Vermelho marcante para as festas de fim de ano. O corte tubinho midi acompanha o corpo com elegância, o decote canoa valoriza o colo e as mangas em pétala dão um toque delicado. Atrás, uma fenda discreta deixa o caminhar leve.",
+    detalhes: ["Cor vermelha", "Tecido New Look"],
+    fotos: ["fotos/eloa-4.jpg", "fotos/eloa-1.jpg", "fotos/eloa-2.jpg", "fotos/eloa-3.jpg"], tamanhos: ["P"] },
   { nome: "Conjunto Eva", slug: "eva", tipo: "conjunto", secao: "disponivel", preco: "R$ 210,00",
     descricao: "Clássico e sofisticado, para usar em muitas ocasiões. A blusa peplum de manga curta marca a cintura com leveza, e a saia midi reta, com pequena fenda lateral, alonga a silhueta.",
     detalhes: ["Cor preta", "Tecido New Look", "Blusa peplum"],
@@ -708,11 +715,7 @@ const PRODUTOS = [
   { nome: "Saia Safira", slug: "safira", tipo: "saia", secao: "disponivel", preco: "R$ 77,90",
     descricao: "Clássica e elegante, do trabalho ao culto. O corte lápis acompanha o corpo com discrição, o cós alto alonga a silhueta e o comprimento midi deixa o visual sempre arrumado.",
     detalhes: ["Tecido New Look", "Zíper invisível na lateral"],
-    fotos: ["fotos/safira-1.jpg"], tamanhos: ["P", "M", "G"] },
-  { nome: "Vestido Eloá", slug: "eloa", tipo: "vestido", secao: "disponivel", preco: "R$ 159,90",
-    descricao: "Vermelho marcante para as festas de fim de ano. O corte tubinho midi acompanha o corpo com elegância, o decote canoa valoriza o colo e as mangas em pétala dão um toque delicado. Atrás, uma fenda discreta deixa o caminhar leve.",
-    detalhes: ["Cor vermelha", "Tecido New Look"],
-    fotos: ["fotos/eloa-4.jpg", "fotos/eloa-1.jpg", "fotos/eloa-2.jpg", "fotos/eloa-3.jpg"], tamanhos: ["P"] }
+    fotos: ["fotos/safira-1.jpg"], tamanhos: ["P", "M", "G"] }
 ];
 
 /* Enquanto os valores reais não chegam, o site mostra as opções sem preço. Trocar para true quando a tabela tiver valores reais. */
